@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo - La Métropole Futuriste | TravelPlanner</title>
+    <link rel="stylesheet" href="travel-styles.css">
+    <style>
+        .destination-detail {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .hero-destination {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 40px;
+            border-radius: 15px;
+        }
+        .hero-destination h1 {
+            font-size: 4rem;
+            margin: 0;
+        }
+        .audio-description {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .play-btn {
+            background: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .content-section h2 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        .content-section p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+        }
+        .audio-trigger {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .audio-trigger:hover {
+            background: #ee5a6f;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        .back-link:hover {
+            background: #ee5a6f;
+        }
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .highlight-card {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .highlight-card h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <div class="destination-detail">
+        <div class="hero-destination" style="background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&q=80');">
+            <h1>🇯🇵 Tokyo</h1>
+        </div>
+
+        <div class="audio-description">
+            <h2 style="color: white; margin-bottom: 15px;">🎧 Description Audio de Tokyo</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 10px;">Écoutez une présentation complète de Tokyo, la métropole futuriste</p>
+            <div class="audio-player">
+                <button class="play-btn" onclick="toggleAudio('mainAudio')" id="playBtnMain">▶️</button>
+                <div class="audio-controls" style="flex: 1;">
+                    <audio id="mainAudio" controls style="width: 100%; border-radius: 25px;">
+                        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 12px; margin-top: 10px;">
+                        Note: Utilisez la synthèse vocale intégrée pour entendre les descriptions.
+                    </p>
+                </div>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <p style="color: white; font-size: 14px; line-height: 1.6;">
+                    🔊 <strong>Transcription audio:</strong> Tokyo, capitale du Japon, est une métropole fascinante où la tradition millénaire côtoie la technologie futuriste. Des temples zen aux gratte-ciels illuminés, des jardins paisibles aux quartiers ultra-modernes, Tokyo offre un contraste saisissant et une expérience unique au monde.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📍 Découvrir Tokyo</h2>
+            <p>
+                Tokyo, la plus grande métropole du monde avec ses 38 millions d'habitants, est une ville de paradoxes fascinants. Ici, des moines bouddhistes méditent dans des temples millénaires à quelques pas de robots servant des cocktails dans des bars futuristes. C'est une ville qui n'a pas oublié son passé tout en embrassant résolument l'avenir.
+            </p>
+            <p>
+                Le quartier d'Asakusa vous plonge dans le Tokyo traditionnel avec son temple Sensō-ji, le plus ancien de la ville, fondé en 628. En traversant la porte Kaminarimon avec ses lanternes géantes, vous empruntez la rue commerçante Nakamise-dōri où se vendent des souvenirs artisanaux et des friandises traditionnelles depuis des siècles.
+            </p>
+            <p>
+                Shibuya incarne le Tokyo moderne et trépidant. Son célèbre carrefour, le plus fréquenté au monde, voit passer jusqu'à 3000 personnes à chaque feu vert. Les écrans géants illuminent la nuit, les boutiques branchées attirent les jeunes fashionistas, et l'énergie urbaine est palpable à chaque instant.
+            </p>
+        </div>
+
+        <div class="highlights">
+            <div class="highlight-card">
+                <h3>🏯 Temple Sensō-ji</h3>
+                <p>Le plus ancien temple bouddhiste de Tokyo, fondé en 628</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🗼 Tokyo Skytree</h3>
+                <p>La plus haute tour du Japon avec 634 mètres de hauteur</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🌸 Jardins Impériaux</h3>
+                <p>Oasis de paix au cœur de la mégapole</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🎮 Akihabara</h3>
+                <p>Quartier électronique et paradis des otakus</p>
+            </div>
+        </div>
+
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo Skyline">
+                <div class="caption">
+                    <strong>Skyline de Tokyo</strong><br>
+                    Vue nocturne époustouflante sur la métropole illuminée
+                    <button class="audio-trigger" onclick="speakText('Tokyo offre l\'un des skylines les plus impressionnants au monde, avec ses gratte-ciels illuminés qui créent une mer de lumières scintillantes. La Tokyo Tower et la Skytree dominent l\'horizon de cette métropole futuriste.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=600&q=80" alt="Shibuya Crossing">
+                <div class="caption">
+                    <strong>Carrefour de Shibuya</strong><br>
+                    Le carrefour le plus fréquenté au monde
+                    <button class="audio-trigger" onclick="speakText('Le carrefour de Shibuya est l\'un des symboles les plus emblématiques de Tokyo. Jusqu\'à 3000 personnes le traversent à chaque feu vert, créant un ballet humain fascinant entouré d\'écrans géants et de néons.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1542640244-7e672d6cef4e?w=600&q=80" alt="Temple Senso-ji">
+                <div class="caption">
+                    <strong>Temple Sensō-ji à Asakusa</strong><br>
+                    Le plus ancien temple bouddhiste de Tokyo
+                    <button class="audio-trigger" onclick="speakText('Le temple Sensō-ji, fondé en 628, est le plus ancien temple de Tokyo. Sa porte Kaminarimon et ses lanternes géantes accueillent des millions de visiteurs chaque année qui viennent prier et découvrir la tradition japonaise.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?w=600&q=80" alt="Mont Fuji">
+                <div class="caption">
+                    <strong>Vue sur le Mont Fuji</strong><br>
+                    Le volcan sacré visible depuis Tokyo par temps clair
+                    <button class="audio-trigger" onclick="speakText('Le Mont Fuji, montagne sacrée du Japon culminant à 3776 mètres, est visible depuis Tokyo par temps clair. Ce volcan emblématique inspire les artistes japonais depuis des siècles et reste un symbole spirituel majeur.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?w=600&q=80" alt="Marché Tsukiji">
+                <div class="caption">
+                    <strong>Marché aux poissons</strong><br>
+                    Le célèbre marché de Tsukiji et ses sushis frais
+                    <button class="audio-trigger" onclick="speakText('Le marché de Tsukiji, désormais déplacé à Toyosu, était le plus grand marché aux poissons au monde. Vous pouvez y déguster les sushis les plus frais de Tokyo, préparés par des chefs qui perpétuent une tradition séculaire.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1554797589-7241bb691973?w=600&q=80" alt="Akihabara">
+                <div class="caption">
+                    <strong>Quartier d'Akihabara</strong><br>
+                    Paradis de l'électronique et de la culture otaku
+                    <button class="audio-trigger" onclick="speakText('Akihabara, surnommé Akiba, est le quartier de l\'électronique et de la culture otaku. Boutiques de mangas, arcades de jeux vidéo, magasins d\'électronique et maid cafés font de ce quartier un lieu unique au monde.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🍣 Gastronomie Japonaise</h2>
+            <p>
+                Tokyo est le paradis des gourmets, avec plus d'étoiles Michelin que Paris. La ville offre une diversité culinaire incomparable : des sushis ultra-frais du marché de Tsukiji aux ramens fumants de Shinjuku, des tempuras délicates aux yakitoris grillés.
+            </p>
+            <p>
+                Ne manquez pas l'expérience d'un repas de kaiseki, la haute cuisine japonaise servie dans les ryokan (auberges traditionnelles), où chaque plat est une œuvre d'art. Les izakayas (bistrots japonais) offrent une ambiance conviviale pour déguster des petits plats variés accompagnés de saké ou de bière japonaise.
+            </p>
+            <p>
+                Pour une expérience unique, visitez un restaurant avec comptoir de sushis où le chef prépare vos sushis devant vous, ou un restaurant à thème (robot restaurant, maid café, café à chats) pour vivre la culture pop japonaise dans toute sa créativité.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🎌 Culture et Tradition</h2>
+            <p>
+                La culture japonaise est omniprésente à Tokyo. Assistez à une cérémonie du thé dans un jardin traditionnel, observez des geishas dans le quartier de Asakusa, ou participez à un cours de calligraphie ou d'origami.
+            </p>
+            <p>
+                Les jardins japonais, comme le jardin Koishikawa Korakuen ou le jardin Rikugien, offrent des havres de paix où admirer l'art du paysage zen. Au printemps, la floraison des cerisiers (hanami) transforme la ville en un tableau de couleurs pastels, et les Japonais organisent des pique-niques sous les sakura.
+            </p>
+            <p>
+                Visitez un temple shinto ou bouddhiste pour comprendre la spiritualité japonaise. Le sanctuaire Meiji Jingū, dédié à l'empereur Meiji, est entouré d'une forêt de 100 000 arbres en plein cœur de Tokyo, créant une atmosphère mystique et apaisante.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🛍️ Shopping et Technologie</h2>
+            <p>
+                Tokyo est un paradis du shopping. Ginza, le quartier chic, abrite les boutiques de luxe internationales et les grands magasins japonais sur plusieurs étages. Harajuku est le centre de la mode jeune et excentrique, où se mêlent cosplay et styles avant-gardistes.
+            </p>
+            <p>
+                Akihabara ravira les amateurs de technologie avec ses innombrables boutiques d'électronique, de jeux vidéo rétro et de figurines de mangas. Les arcades de jeux sur plusieurs étages permettent de découvrir les dernières innovations ludiques japonaises.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>💡 Conseils Pratiques</h2>
+            <p><strong>Meilleure période:</strong> Mars-mai (floraison des cerisiers) et septembre-novembre (feuillages d'automne)</p>
+            <p><strong>Transport:</strong> Le métro et JR sont extrêmement efficaces. Procurez-vous une carte Suica ou Pasmo pour les transports</p>
+            <p><strong>Budget journalier:</strong> 100-200€ pour l'hébergement, 30-60€ pour les repas, 20-40€ pour les visites</p>
+            <p><strong>Langue:</strong> Japonais. L'anglais est peu parlé, téléchargez une application de traduction</p>
+            <p><strong>Durée recommandée:</strong> 5-10 jours pour découvrir Tokyo et ses environs (Mont Fuji, Nikko, Kamakura)</p>
+            <p><strong>Étiquette:</strong> Retirez vos chaussures avant d'entrer dans les maisons et certains restaurants, ne laissez pas de pourboire (considéré comme insultant), soyez silencieux dans les transports</p>
+        </div>
+    </div>
+
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <script>
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Votre navigateur ne supporte pas la synthèse vocale.');
+            }
+        }
+
+        function toggleAudio(audioId) {
+            const audio = document.getElementById(audioId);
+            const btn = document.getElementById('playBtnMain');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '⏸️';
+            } else {
+                audio.pause();
+                btn.textContent = '▶️';
+            }
+        }
+    </script>
+</body>
+</html>

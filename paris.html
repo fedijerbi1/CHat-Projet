@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris - La Ville Lumière | TravelPlanner</title>
+    <link rel="stylesheet" href="travel-styles.css">
+    <style>
+        .destination-detail {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .hero-destination {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 40px;
+            border-radius: 15px;
+            position: relative;
+        }
+        .hero-destination h1 {
+            font-size: 4rem;
+            margin: 0;
+        }
+        .audio-description {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .play-btn {
+            background: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .audio-controls {
+            flex: 1;
+        }
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .content-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        .content-section p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+        }
+        .audio-trigger {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .audio-trigger:hover {
+            background: #764ba2;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        .back-link:hover {
+            background: #764ba2;
+        }
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .highlight-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .highlight-card h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <div class="destination-detail">
+        <div class="hero-destination" style="background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80');">
+            <h1>🇫🇷 Paris</h1>
+        </div>
+
+        <div class="audio-description">
+            <h2 style="color: white; margin-bottom: 15px;">🎧 Description Audio de Paris</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 10px;">Écoutez une présentation complète de Paris, la Ville Lumière</p>
+            <div class="audio-player">
+                <button class="play-btn" onclick="toggleAudio('mainAudio')" id="playBtnMain">▶️</button>
+                <div class="audio-controls">
+                    <audio id="mainAudio" controls style="width: 100%; border-radius: 25px;">
+                        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 12px; margin-top: 10px;">
+                        Note: Pour une expérience optimale, utilisez un service de synthèse vocale ou ajoutez vos propres fichiers audio.
+                    </p>
+                </div>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <p style="color: white; font-size: 14px; line-height: 1.6;">
+                    🔊 <strong>Transcription audio:</strong> Paris, capitale de la France et symbole du romantisme, est une ville qui ne cesse d'émerveiller ses visiteurs. Avec ses monuments emblématiques, ses musées de renommée mondiale et son art de vivre unique, Paris offre une expérience inoubliable à chaque coin de rue.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📍 Découvrir Paris</h2>
+            <p>
+                Paris, la capitale française, est bien plus qu'une simple ville : c'est un mythe vivant, un rêve devenu réalité pour des millions de visiteurs chaque année. Surnommée la "Ville Lumière", Paris brille par son histoire millénaire, son patrimoine architectural exceptionnel et son influence culturelle mondiale.
+            </p>
+            <p>
+                Au cœur de Paris trône la Tour Eiffel, symbole incontesté de la France, qui s'élève majestueusement à 324 mètres au-dessus du Champ de Mars. Construite pour l'Exposition universelle de 1889, cette "Dame de Fer" offre des vues panoramiques spectaculaires sur toute la ville. Le soir, ses illuminations scintillantes transforment Paris en un spectacle féérique.
+            </p>
+            <p>
+                Les musées parisiens sont parmi les plus prestigieux au monde. Le Louvre, ancien palais royal devenu le plus grand musée d'art au monde, abrite des trésors inestimables dont la Joconde de Léonard de Vinci et la Vénus de Milo. Le Musée d'Orsay, installé dans une ancienne gare, présente la plus belle collection d'art impressionniste au monde avec des œuvres de Monet, Renoir, Van Gogh et Cézanne.
+            </p>
+        </div>
+
+        <div class="highlights">
+            <div class="highlight-card">
+                <h3>🗼 Tour Eiffel</h3>
+                <p>Monument emblématique de 324m offrant une vue panoramique époustouflante</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🎨 Musée du Louvre</h3>
+                <p>Le plus grand musée d'art au monde avec 35 000 œuvres exposées</p>
+            </div>
+            <div class="highlight-card">
+                <h3>⛪ Notre-Dame</h3>
+                <p>Cathédrale gothique emblématique du XIIe siècle en cours de restauration</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🎭 Quartier Montmartre</h3>
+                <p>Village artistique bohème avec le Sacré-Cœur et la Place du Tertre</p>
+            </div>
+        </div>
+
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=600&q=80" alt="Tour Eiffel">
+                <div class="caption">
+                    <strong>Tour Eiffel illuminée</strong><br>
+                    La Dame de Fer scintille chaque heure après la tombée de la nuit
+                    <button class="audio-trigger" onclick="speakText('La Tour Eiffel, construite en 1889 pour l\'Exposition universelle, mesure 324 mètres de hauteur et offre une vue panoramique spectaculaire sur tout Paris.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80" alt="Louvre">
+                <div class="caption">
+                    <strong>Musée du Louvre</strong><br>
+                    La pyramide de verre moderne contraste avec le palais historique
+                    <button class="audio-trigger" onclick="speakText('Le Musée du Louvre est le plus grand musée d\'art au monde, abritant plus de 35 000 œuvres d\'art, dont la célèbre Joconde de Léonard de Vinci.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Notre-Dame">
+                <div class="caption">
+                    <strong>Cathédrale Notre-Dame</strong><br>
+                    Chef-d'œuvre gothique du XIIe siècle au cœur de l'Île de la Cité
+                    <button class="audio-trigger" onclick="speakText('Notre-Dame de Paris est une cathédrale gothique emblématique du 12ème siècle, célèbre pour ses arcs-boutants, ses gargouilles et ses magnifiques rosaces.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?w=600&q=80" alt="Montmartre">
+                <div class="caption">
+                    <strong>Sacré-Cœur de Montmartre</strong><br>
+                    Basilique blanche dominant Paris depuis la butte Montmartre
+                    <button class="audio-trigger" onclick="speakText('Le Sacré-Cœur, basilique romano-byzantine construite au sommet de Montmartre, offre l\'une des plus belles vues sur Paris et abrite l\'une des plus grandes mosaïques au monde.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Seine">
+                <div class="caption">
+                    <strong>Croisière sur la Seine</strong><br>
+                    Découvrez Paris depuis ses célèbres bateaux-mouches
+                    <button class="audio-trigger" onclick="speakText('Une croisière sur la Seine permet d\'admirer les plus beaux monuments de Paris : Notre-Dame, le Louvre, la Tour Eiffel, tout en glissant sous les ponts historiques de la capitale.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Champs-Élysées">
+                <div class="caption">
+                    <strong>Avenue des Champs-Élysées</strong><br>
+                    La plus belle avenue du monde de l'Arc de Triomphe à la Concorde
+                    <button class="audio-trigger" onclick="speakText('Les Champs-Élysées, surnommés la plus belle avenue du monde, s\'étendent sur 1,9 kilomètres depuis l\'Arc de Triomphe jusqu\'à la Place de la Concorde, bordés de boutiques de luxe, de cafés et de théâtres.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🍽️ Gastronomie Parisienne</h2>
+            <p>
+                Paris est le temple de la gastronomie française. Dégustez des croissants croustillants et des pains au chocolat dans une authentique boulangerie parisienne. Savourez un déjeuner dans un bistrot traditionnel avec des plats classiques comme le bœuf bourguignon, le coq au vin ou l'entrecôte-frites. 
+            </p>
+            <p>
+                Pour une expérience culinaire inoubliable, Paris compte plus de 100 restaurants étoilés Michelin. Ne manquez pas de goûter les macarons de Ladurée, les pâtisseries de Pierre Hermé, et terminez votre soirée avec un verre de vin dans un bar à vins typique du Marais ou de Saint-Germain-des-Prés.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🎨 Art et Culture</h2>
+            <p>
+                Au-delà des musées, Paris respire l'art à chaque coin de rue. Le quartier de Montmartre, avec ses ruelles pavées et la Place du Tertre, perpétue la tradition des artistes de rue. Le Marais abrite de nombreuses galeries d'art contemporain et des boutiques de créateurs.
+            </p>
+            <p>
+                Les spectacles de cabaret au Moulin Rouge ou au Lido, les concerts à l'Opéra Garnier ou à la Philharmonie, et les représentations théâtrales dans les théâtres historiques font de Paris une capitale culturelle vivante et dynamique.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>💡 Conseils Pratiques</h2>
+            <p><strong>Meilleure période:</strong> Avril-juin et septembre-octobre pour un climat agréable et moins de touristes</p>
+            <p><strong>Transport:</strong> Le métro parisien est le moyen le plus efficace pour se déplacer. Pensez au Pass Navigo ou aux tickets t+</p>
+            <p><strong>Budget journalier:</strong> Comptez 80-150€ pour l'hébergement, 30-50€ pour les repas, 15-30€ pour les visites</p>
+            <p><strong>Langue:</strong> Français. Quelques mots de français sont toujours appréciés, même si l'anglais est compris dans les zones touristiques</p>
+            <p><strong>Durée recommandée:</strong> 4-7 jours pour profiter pleinement de la ville</p>
+        </div>
+    </div>
+
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <script>
+        // Text-to-Speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Votre navigateur ne supporte pas la synthèse vocale. Veuillez utiliser un navigateur moderne comme Chrome, Firefox ou Edge.');
+            }
+        }
+
+        function toggleAudio(audioId) {
+            const audio = document.getElementById(audioId);
+            const btn = document.getElementById('playBtnMain');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '⏸️';
+            } else {
+                audio.pause();
+                btn.textContent = '▶️';
+            }
+        }
+
+        // Auto-speak main description on page load (optional - uncomment if desired)
+        // window.addEventListener('load', () => {
+        //     setTimeout(() => {
+        //         speakText("Paris, capitale de la France et symbole du romantisme, est une ville qui ne cesse d'émerveiller ses visiteurs. Avec ses monuments emblématiques, ses musées de renommée mondiale et son art de vivre unique, Paris offre une expérience inoubliable à chaque coin de rue.");
+        //     }, 1000);
+        // });
+    </script>
+</body>
+</html>

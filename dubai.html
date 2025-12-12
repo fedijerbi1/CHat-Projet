@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubaï - La Cité Futuriste | TravelPlanner</title>
+    <link rel="stylesheet" href="travel-styles.css">
+    <style>
+        .destination-detail {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .hero-destination {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 40px;
+            border-radius: 15px;
+        }
+        .hero-destination h1 {
+            font-size: 4rem;
+            margin: 0;
+        }
+        .audio-description {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .play-btn {
+            background: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .content-section h2 {
+            color: #a6c1ee;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        .content-section p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+        }
+        .audio-trigger {
+            background: #a6c1ee;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .audio-trigger:hover {
+            background: #fbc2eb;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background: #a6c1ee;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        .back-link:hover {
+            background: #fbc2eb;
+        }
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .highlight-card {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .highlight-card h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <div class="destination-detail">
+        <div class="hero-destination" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80');">
+            <h1>🇦🇪 Dubaï</h1>
+        </div>
+
+        <div class="audio-description">
+            <h2 style="color: white; margin-bottom: 15px;">🎧 Description Audio de Dubaï</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 10px;">Écoutez une présentation complète de Dubaï, la cité futuriste</p>
+            <div class="audio-player">
+                <button class="play-btn" onclick="toggleAudio('mainAudio')" id="playBtnMain">▶️</button>
+                <div class="audio-controls" style="flex: 1;">
+                    <audio id="mainAudio" controls style="width: 100%; border-radius: 25px;">
+                        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 12px; margin-top: 10px;">
+                        Note: Utilisez la synthèse vocale intégrée pour entendre les descriptions.
+                    </p>
+                </div>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <p style="color: white; font-size: 14px; line-height: 1.6;">
+                    🔊 <strong>Transcription audio:</strong> Dubaï est une métropole futuriste surgit du désert arabique en quelques décennies. Avec le plus haut gratte-ciel au monde, des îles artificielles spectaculaires et un luxe sans limite, Dubaï allie modernité extravagante et traditions bédouines dans une harmonie fascinante.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📍 Découvrir Dubaï</h2>
+            <p>
+                Dubaï, émirat le plus populaire des Émirats arabes unis, est une ville de superlatifs qui repousse constamment les limites de l'imagination humaine. Il y a 50 ans, ce n'était qu'un village de pêcheurs et de plongeurs de perles au bord du golfe Persique. Aujourd'hui, c'est une métropole ultramoderne de 3,5 millions d'habitants qui attire 16 millions de visiteurs par an.
+            </p>
+            <p>
+                Le Burj Khalifa, plus haute tour du monde avec ses 828 mètres et 163 étages, symbolise l'ambition démesurée de Dubaï. Monter à l'observatoire At The Top au 124ème étage offre une vue panoramique époustouflante sur la ville, le désert et le golfe. Au coucher du soleil, le spectacle est magique avec les lumières de la ville qui s'allument progressivement.
+            </p>
+            <p>
+                Le Dubai Mall, aux pieds du Burj Khalifa, n'est pas qu'un simple centre commercial : c'est une ville dans la ville avec plus de 1200 boutiques, un aquarium géant, une patinoire olympique, une cascade intérieure et des centaines de restaurants. Les Dubai Fountain, devant le mall, offrent un spectacle d'eau, de lumière et de musique gratuit toutes les 30 minutes en soirée.
+            </p>
+        </div>
+
+        <div class="highlights">
+            <div class="highlight-card">
+                <h3>🏙️ Burj Khalifa</h3>
+                <p>Plus haute tour du monde avec 828 mètres</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🏝️ Palm Jumeirah</h3>
+                <p>Île artificielle en forme de palmier</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🏜️ Safari dans le désert</h3>
+                <p>Dunes, chameaux et dîner bédouin</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🛍️ Dubai Mall</h3>
+                <p>Le plus grand centre commercial au monde</p>
+            </div>
+        </div>
+
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Burj Khalifa">
+                <div class="caption">
+                    <strong>Burj Khalifa</strong><br>
+                    La plus haute tour du monde, symbole de Dubaï
+                    <button class="audio-trigger" onclick="speakText('Le Burj Khalifa culmine à 828 mètres de hauteur avec 163 étages, ce qui en fait la plus haute structure jamais construite par l\'homme. Sa construction a nécessité 6 ans de travaux et 22 millions d\'heures de main-d\'œuvre. L\'observatoire offre une vue à 360 degrés sur Dubaï.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=600&q=80" alt="Palm Jumeirah">
+                <div class="caption">
+                    <strong>Palm Jumeirah</strong><br>
+                    Île artificielle en forme de palmier
+                    <button class="audio-trigger" onclick="speakText('Palm Jumeirah est une île artificielle en forme de palmier visible depuis l\'espace. Elle s\'étend sur 5 kilomètres dans le golfe Persique et accueille des hôtels de luxe dont l\'emblématique Atlantis. Plus de 94 millions de mètres cubes de sable et de roches ont été nécessaires à sa construction.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559628376-f3fe4f206de2?w=600&q=80" alt="Dubai Marina">
+                <div class="caption">
+                    <strong>Dubai Marina</strong><br>
+                    Quartier ultramoderne avec gratte-ciels et yachts
+                    <button class="audio-trigger" onclick="speakText('Dubai Marina est un quartier résidentiel luxueux construit autour d\'un canal artificiel de 3 kilomètres. Bordé de gratte-ciels impressionnants et de yachts de luxe, c\'est l\'un des quartiers les plus prisés de Dubaï avec ses restaurants, ses boutiques et sa promenade en bord de mer.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80" alt="Désert de Dubaï">
+                <div class="caption">
+                    <strong>Désert Arabique</strong><br>
+                    Safari en 4x4 sur les dunes de sable rouge
+                    <button class="audio-trigger" onclick="speakText('Le désert arabique qui entoure Dubaï offre une expérience authentique loin de la modernité de la ville. Un safari dans le désert comprend du dune bashing en 4x4, une balade à dos de chameau, un spectacle de danse du ventre et un dîner barbecue traditionnel sous les étoiles dans un camp bédouin.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?w=600&q=80" alt="Burj Al Arab">
+                <div class="caption">
+                    <strong>Burj Al Arab</strong><br>
+                    L'hôtel 7 étoiles le plus luxueux au monde
+                    <button class="audio-trigger" onclick="speakText('Le Burj Al Arab est l\'hôtel le plus luxueux au monde, souvent surnommé le seul hôtel 7 étoiles. Sa forme de voile de 321 mètres domine la côte de Dubaï. Chaque suite dispose d\'un majordome personnel, et le restaurant sous-marin Al Mahara offre une expérience culinaire unique.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=600&q=80" alt="Souk traditionnel">
+                <div class="caption">
+                    <strong>Souk traditionnel</strong><br>
+                    Marchés d'or et d'épices de l'ancien Dubaï
+                    <button class="audio-trigger" onclick="speakText('Les souks traditionnels de Deira, notamment le Souk de l\'or et le Souk aux épices, témoignent du passé marchand de Dubaï. Le Souk de l\'or abrite plus de 300 bijouteries proposant des créations somptueuses, tandis que le Souk aux épices embaume l\'air de safran, cardamome et encens.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🏖️ Luxe et Démesure</h2>
+            <p>
+                Le Burj Al Arab, surnommé le seul hôtel 7 étoiles au monde, incarne le luxe absolu de Dubaï. Sa forme de voile blanc de 321 mètres en fait l'un des bâtiments les plus reconnaissables. L'intérieur est décoré d'or 24 carats et de marbre. Même si vous n'y séjournez pas, prendre le thé l'après-midi dans l'atrium ou dîner dans l'un de ses restaurants est une expérience mémorable.
+            </p>
+            <p>
+                Les plages de Dubaï offrent sable blanc et eaux turquoise du golfe Persique. Jumeirah Beach et Kite Beach sont publiques et gratuites. Pour plus d'intimité, les beach clubs privés des hôtels comme Nikki Beach, Zero Gravity ou Nasimi Beach proposent transats, piscines à débordement et service de restauration haut de gamme.
+            </p>
+            <p>
+                Le ski en plein désert ? C'est possible à Ski Dubai, piste de ski indoor dans le Mall of the Emirates avec de la vraie neige, des pistes pour tous niveaux, des remontées mécaniques et même des pingouins ! Cette installation insolite illustre parfaitement la capacité de Dubaï à réaliser l'impossible.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🕌 Culture et Traditions</h2>
+            <p>
+                Malgré sa modernité, Dubaï reste profondément ancrée dans la culture arabe et islamique. Le quartier historique d'Al Fahidi (Bastakiya) préserve l'architecture traditionnelle avec ses tours à vent, ses ruelles étroites et ses maisons en corail. Le musée de Dubaï, installé dans le fort Al Fahidi (1787), retrace l'histoire fascinante de la transformation de la ville.
+            </p>
+            <p>
+                La Grande Mosquée de Jumeirah, seule mosquée ouverte aux non-musulmans, propose des visites guidées pour comprendre l'islam et la culture émiratie. Les visiteurs sont accueillis avec des dattes et du café arabe traditionnel, et peuvent poser toutes leurs questions dans une atmosphère de dialogue et de respect mutuel.
+            </p>
+            <p>
+                Les souks traditionnels de Deira contrastent avec les centres commerciaux modernes. Le Souk de l'or scintille de milliers de bijoux, le Souk aux épices embaume le safran et la cardamome, tandis que le Souk aux textiles propose des tissus colorés et des vêtements traditionnels. N'hésitez pas à négocier, c'est partie intégrante de l'expérience !
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🎢 Attractions et Divertissements</h2>
+            <p>
+                IMG Worlds of Adventure est le plus grand parc d'attractions indoor au monde avec des zones thématiques Marvel, Cartoon Network et dinosaures. Pour les sensations fortes, le Dubai Frame offre une vue panoramique depuis un cadre doré géant de 150 mètres de haut avec un sol en verre transparent.
+            </p>
+            <p>
+                L'Aquarium de Dubai Mall abrite plus de 33 000 animaux marins, dont des requins et des raies. Vous pouvez même plonger en cage avec les requins ou faire du snorkeling dans l'aquarium. À proximité, Dubai Fountain propose le plus grand spectacle de fontaines chorégraphiées au monde, gratuit et visible plusieurs fois par soirée.
+            </p>
+            <p>
+                Pour une vue aérienne spectaculaire, le survol en hydravion offre une perspective unique sur les îles artificielles Palm Jumeirah et The World, le Burj Khalifa et la côte de Dubaï. Les plus aventureux peuvent essayer le skydiving au-dessus de Palm Jumeirah pour des sensations ultimes.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🍽️ Gastronomie</h2>
+            <p>
+                Dubaï est un melting-pot culinaire avec des restaurants du monde entier. La cuisine émiratie traditionnelle se déguste dans des restaurants comme Al Fanar, qui sert du machboos (riz épicé avec viande ou poisson), du harees (plat de blé et de viande) et des loukoums pour le dessert.
+            </p>
+            <p>
+                Avec plus de 200 nationalités représentées, vous trouverez une cuisine authentique de tous les continents. Le quartier indien de Bur Dubai propose d'excellents restaurants à petits prix. Les restaurants libanais, persans et turcs sont particulièrement nombreux et savoureux.
+            </p>
+            <p>
+                Pour une expérience gastronomique mémorable, Dubaï compte plusieurs restaurants étoilés Michelin et des chefs célèbres internationaux. Ne manquez pas l'expérience unique du brunch du vendredi, tradition à Dubaï où les hôtels proposent des buffets à volonté avec champagne de 12h à 16h.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>💡 Conseils Pratiques</h2>
+            <p><strong>Meilleure période:</strong> Novembre-avril (20-30°C). Évitez mai-septembre (40-50°C, très chaud et humide)</p>
+            <p><strong>Transport:</strong> Le métro moderne et climatisé dessert les principaux sites. Les taxis sont abordables. Location de voiture possible mais la conduite peut être intimidante</p>
+            <p><strong>Budget journalier:</strong> 100-300€ pour l'hébergement, 30-100€ pour les repas, 50-150€ pour les activités selon le niveau de luxe</p>
+            <p><strong>Langue:</strong> Arabe (officiel), mais l'anglais est parlé partout</p>
+            <p><strong>Monnaie:</strong> Dirham émirien (AED). 1 EUR ≈ 4 AED</p>
+            <p><strong>Durée recommandée:</strong> 4-7 jours pour découvrir Dubaï, avec excursions possibles à Abu Dhabi ou dans le désert d'Oman</p>
+            <p><strong>Code vestimentaire:</strong> Respectez la culture locale. Dans les lieux publics, évitez les vêtements trop courts ou décolletés. Maillots de bain acceptés uniquement sur les plages et dans les piscines</p>
+            <p><strong>Alcool:</strong> Disponible uniquement dans les hôtels et restaurants licenciés. Pas d'alcool dans les lieux publics. Ne conduisez jamais après avoir bu (tolérance zéro)</p>
+            <p><strong>Ramadan:</strong> Pendant le mois du Ramadan, ne mangez, buvez ou fumez pas en public pendant la journée par respect</p>
+            <p><strong>Shopping:</strong> Le Dubai Shopping Festival (janvier-février) offre des réductions massives. Les souks sont parfaits pour négocier, les centres commerciaux pratiquent des prix fixes</p>
+        </div>
+    </div>
+
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <script>
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Votre navigateur ne supporte pas la synthèse vocale.');
+            }
+        }
+
+        function toggleAudio(audioId) {
+            const audio = document.getElementById(audioId);
+            const btn = document.getElementById('playBtnMain');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '⏸️';
+            } else {
+                audio.pause();
+                btn.textContent = '▶️';
+            }
+        }
+    </script>
+</body>
+</html>

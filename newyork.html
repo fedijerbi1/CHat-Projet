@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New York - La Grosse Pomme | TravelPlanner</title>
+    <link rel="stylesheet" href="travel-styles.css">
+    <style>
+        .destination-detail {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .hero-destination {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 40px;
+            border-radius: 15px;
+        }
+        .hero-destination h1 {
+            font-size: 4rem;
+            margin: 0;
+        }
+        .audio-description {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .play-btn {
+            background: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .content-section h2 {
+            color: #f5576c;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        .content-section p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+        }
+        .audio-trigger {
+            background: #f5576c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .audio-trigger:hover {
+            background: #f093fb;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background: #f5576c;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        .back-link:hover {
+            background: #f093fb;
+        }
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .highlight-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .highlight-card h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <div class="destination-detail">
+        <div class="hero-destination" style="background-image: url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&q=80');">
+            <h1>🇺🇸 New York</h1>
+        </div>
+
+        <div class="audio-description">
+            <h2 style="color: white; margin-bottom: 15px;">🎧 Description Audio de New York</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 10px;">Écoutez une présentation complète de New York, la ville qui ne dort jamais</p>
+            <div class="audio-player">
+                <button class="play-btn" onclick="toggleAudio('mainAudio')" id="playBtnMain">▶️</button>
+                <div class="audio-controls" style="flex: 1;">
+                    <audio id="mainAudio" controls style="width: 100%; border-radius: 25px;">
+                        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 12px; margin-top: 10px;">
+                        Note: Utilisez la synthèse vocale intégrée pour entendre les descriptions.
+                    </p>
+                </div>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <p style="color: white; font-size: 14px; line-height: 1.6;">
+                    🔊 <strong>Transcription audio:</strong> New York, surnommée la "Big Apple", est la ville qui ne dort jamais. Symbole du rêve américain, cette métropole vibrante d'énergie offre une diversité culturelle inégalée, des gratte-ciels iconiques, des musées de classe mondiale et une scène artistique bouillonnante.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📍 Découvrir New York</h2>
+            <p>
+                New York City, la plus grande ville des États-Unis, est une mégapole fascinante composée de cinq boroughs : Manhattan, Brooklyn, Queens, le Bronx et Staten Island. Avec plus de 8 millions d'habitants parlant plus de 800 langues différentes, NYC est un véritable melting-pot culturel où toutes les communautés du monde coexistent.
+            </p>
+            <p>
+                Manhattan, le cœur battant de la ville, abrite les sites les plus emblématiques. Times Square, avec ses écrans géants et ses lumières éblouissantes, incarne l'énergie frénétique de New York 24h/24. Central Park, poumon vert de 341 hectares au milieu des gratte-ciels, offre un havre de paix où les New-Yorkais viennent faire du jogging, pique-niquer ou simplement se détendre.
+            </p>
+            <p>
+                La Statue de la Liberté, cadeau de la France inauguré en 1886, demeure le symbole universel de la liberté et de l'espoir. Depuis Liberty Island, la vue sur le skyline de Manhattan est à couper le souffle. Ellis Island, toute proche, retrace l'histoire émouvante des 12 millions d'immigrants qui sont passés par là entre 1892 et 1954.
+            </p>
+        </div>
+
+        <div class="highlights">
+            <div class="highlight-card">
+                <h3>🗽 Statue de la Liberté</h3>
+                <p>Symbole universel de liberté et d'espoir</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🏙️ Empire State Building</h3>
+                <p>Gratte-ciel emblématique de 443m avec vue panoramique</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🌳 Central Park</h3>
+                <p>341 hectares de verdure au cœur de Manhattan</p>
+            </div>
+            <div class="highlight-card">
+                <h3>🎭 Broadway</h3>
+                <p>Les spectacles musicaux les plus célèbres au monde</p>
+            </div>
+        </div>
+
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="New York Skyline">
+                <div class="caption">
+                    <strong>Skyline de New York</strong><br>
+                    Les gratte-ciels emblématiques de Manhattan
+                    <button class="audio-trigger" onclick="speakText('Le skyline de New York est l\'un des plus reconnaissables au monde. L\'Empire State Building, le One World Trade Center et le Chrysler Building dominent l\'horizon de Manhattan, créant une silhouette urbaine iconique qui symbolise la puissance et l\'ambition américaines.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=600&q=80" alt="Times Square">
+                <div class="caption">
+                    <strong>Times Square</strong><br>
+                    Le carrefour le plus célèbre du monde
+                    <button class="audio-trigger" onclick="speakText('Times Square est le cœur pulsant de New York, avec ses écrans géants, ses enseignes lumineuses et son énergie 24h sur 24. Chaque année, des millions de personnes s\'y rassemblent, notamment pour célébrer le Nouvel An avec la descente de la boule de cristal.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1564572561770-d00a2dad5c6c?w=600&q=80" alt="Statue de la Liberté">
+                <div class="caption">
+                    <strong>Statue de la Liberté</strong><br>
+                    Symbole de liberté offert par la France
+                    <button class="audio-trigger" onclick="speakText('La Statue de la Liberté, cadeau de la France en 1886, mesure 93 mètres de hauteur. Lady Liberty accueillait les immigrants arrivant à Ellis Island et reste aujourd\'hui le symbole universel de la liberté et du rêve américain.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=600&q=80" alt="Central Park">
+                <div class="caption">
+                    <strong>Central Park</strong><br>
+                    Oasis de verdure au cœur de Manhattan
+                    <button class="audio-trigger" onclick="speakText('Central Park est un immense espace vert de 341 hectares au cœur de Manhattan. Ce poumon vert offre des lacs, des sentiers, des aires de jeux, un zoo, et même des spectacles en plein air. C\'est l\'endroit préféré des New-Yorkais pour se détendre.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&q=80" alt="Brooklyn Bridge">
+                <div class="caption">
+                    <strong>Brooklyn Bridge</strong><br>
+                    Pont suspendu emblématique reliant Manhattan à Brooklyn
+                    <button class="audio-trigger" onclick="speakText('Le Brooklyn Bridge, inauguré en 1883, est l\'un des plus anciens ponts suspendus des États-Unis. Traverser ce pont à pied offre une vue spectaculaire sur le skyline de Manhattan et constitue l\'une des expériences incontournables à New York.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=600&q=80" alt="Fifth Avenue">
+                <div class="caption">
+                    <strong>Fifth Avenue</strong><br>
+                    L'avenue du luxe et du shopping
+                    <button class="audio-trigger" onclick="speakText('La Fifth Avenue est l\'une des rues les plus prestigieuses au monde, bordée de boutiques de luxe, de grands magasins comme Saks et Bergdorf Goodman, et de monuments comme la cathédrale Saint-Patrick et le Rockefeller Center.')">🔊 Écouter la description</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🎨 Culture et Arts</h2>
+            <p>
+                New York est une capitale culturelle mondiale. Le Metropolitan Museum of Art (Met), avec ses 2 millions d'œuvres couvrant 5000 ans d'histoire, est l'un des plus grands musées au monde. Le MoMA (Museum of Modern Art) abrite des chefs-d'œuvre de Picasso, Van Gogh, Warhol et bien d'autres maîtres de l'art moderne et contemporain.
+            </p>
+            <p>
+                Broadway est le temple du théâtre musical. Assister à un spectacle de Broadway, que ce soit "Hamilton", "Le Roi Lion" ou "Wicked", est une expérience inoubliable. Les théâtres historiques du Theater District illuminent Times Square de leurs marquises scintillantes.
+            </p>
+            <p>
+                Les quartiers de Chelsea et du Lower East Side regorgent de galeries d'art contemporain. Le street art de Brooklyn, notamment à Bushwick et Williamsburg, transforme les rues en musées à ciel ouvert avec des fresques murales spectaculaires d'artistes du monde entier.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🍕 Gastronomie New-Yorkaise</h2>
+            <p>
+                New York est un paradis gastronomique offrant toutes les cuisines du monde. La pizza new-yorkaise, avec sa pâte fine et croustillante, est une institution. Di Fara's à Brooklyn et Joe's Pizza à Manhattan servent les meilleures parts depuis des décennies.
+            </p>
+            <p>
+                Les delis juifs historiques comme Katz's Delicatessen (ouvert en 1888) servent d'énormes sandwichs pastrami. Les bagels new-yorkais, avec leur texture unique grâce à l'eau de la ville, sont incontournables. Russ & Daughters propose les meilleurs bagels au saumon fumé depuis 1914.
+            </p>
+            <p>
+                Pour une expérience culinaire haut de gamme, New York compte 76 restaurants étoilés Michelin. De Chinatown à Little Italy, de Koreatown au quartier indien de Jackson Heights dans le Queens, chaque communauté offre sa cuisine authentique.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🌉 Les Quartiers à Explorer</h2>
+            <p>
+                <strong>SoHo et Tribeca</strong> : Anciens quartiers industriels transformés en havres chic avec boutiques de designers, galeries d'art et restaurants branchés. L'architecture en fonte du 19ème siècle crée un charme unique.
+            </p>
+            <p>
+                <strong>Greenwich Village</strong> : Quartier bohème historique avec ses rues arborées, ses cafés littéraires et sa scène jazz. Bob Dylan, Jack Kerouac et d'autres icônes culturelles ont fréquenté ces ruelles pittoresques.
+            </p>
+            <p>
+                <strong>Brooklyn</strong> : Le borough le plus populaire, avec Williamsburg et ses hipsters, DUMBO et ses vues spectaculaires sur Manhattan, et Brooklyn Heights avec ses brownstones historiques. Le Brooklyn Bridge Park offre les meilleures vues sur le skyline.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>💡 Conseils Pratiques</h2>
+            <p><strong>Meilleure période:</strong> Avril-juin et septembre-novembre pour un climat agréable. Décembre est magique avec les décorations de Noël</p>
+            <p><strong>Transport:</strong> Le métro fonctionne 24h/24 et dessert presque toute la ville. Achetez une MetroCard pour des trajets illimités</p>
+            <p><strong>Budget journalier:</strong> 150-300€ pour l'hébergement, 40-80€ pour les repas, 30-50€ pour les visites et transports</p>
+            <p><strong>Sécurité:</strong> NYC est généralement sûre. Restez vigilant dans le métro tard le soir et gardez vos objets de valeur en sécurité</p>
+            <p><strong>Durée recommandée:</strong> 5-7 jours pour voir l'essentiel, 10-14 jours pour explorer en profondeur</p>
+            <p><strong>Tips:</strong> Le pourboire est obligatoire (15-20% au restaurant, 1-2$ par bagage pour les porteurs, 15-20% pour les taxis)</p>
+            <p><strong>Passes touristiques:</strong> Le New York City Pass ou le New York Pass peuvent faire économiser de l'argent sur les attractions majeures</p>
+        </div>
+    </div>
+
+    <a href="travel-planner.html" class="back-link">← Retour aux destinations</a>
+
+    <script>
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Votre navigateur ne supporte pas la synthèse vocale.');
+            }
+        }
+
+        function toggleAudio(audioId) {
+            const audio = document.getElementById(audioId);
+            const btn = document.getElementById('playBtnMain');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '⏸️';
+            } else {
+                audio.pause();
+                btn.textContent = '▶️';
+            }
+        }
+    </script>
+</body>
+</html>
